@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cindragon · LeetCode 作品集</title>
+<meta name="description" content="LeetCode 解題作品集：題目統計、主題分布、解題紀錄與 pytest 測試工程。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f5; --surface:#ffffff; --surface-2:#f0f0ec; --border:#e3e3de;
+  --text:#1b1b1a; --muted:#6b6b66; --accent:#3b5bdb; --accent-soft:#e7ecff;
+  --easy:#0f9d76; --medium:#d98a00; --hard:#d6334f;
+  --heat-0:#ebebe6; --heat-1:#c5d2ff; --heat-2:#8ea7fb; --heat-3:#5b7cf0; --heat-4:#3b5bdb;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121212; --surface:#1b1b1c; --surface-2:#242426; --border:#2e2e31;
+    --text:#ececea; --muted:#9a9a95; --accent:#8ea7fb; --accent-soft:#232a45;
+    --easy:#3ccf9f; --medium:#f2b33d; --hard:#f2667e;
+    --heat-0:#26262a; --heat-1:#2b3765; --heat-2:#3e55a8; --heat-3:#5b7cf0; --heat-4:#9db3ff;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121212; --surface:#1b1b1c; --surface-2:#242426; --border:#2e2e31;
+  --text:#ececea; --muted:#9a9a95; --accent:#8ea7fb; --accent-soft:#232a45;
+  --easy:#3ccf9f; --medium:#f2b33d; --hard:#f2667e;
+  --heat-0:#26262a; --heat-1:#2b3765; --heat-2:#3e55a8; --heat-3:#5b7cf0; --heat-4:#9db3ff;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Noto Sans TC",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.hero{padding:56px 0 32px}
+.eyebrow{font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:8px 0 12px;font-weight:900;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:640px;margin:0 0 20px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:500;font-size:14px}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.theme-toggle{position:absolute;top:16px;right:16px}
+section{margin:28px 0}
+h2{font-size:20px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat .n{font-size:32px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.diffbar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin:14px 0 12px}
+.diffbar span{display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.legend b{font-variant-numeric:tabular-nums}
+.langs{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.lrow{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:10px;font-size:14px}
+.track{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--accent);border-radius:4px}
+.lrow .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.heat-wrap{overflow-x:auto;padding-bottom:4px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);gap:3px;width:max-content}
+.heat i{width:11px;height:11px;border-radius:2px;background:var(--heat-0)}
+.heat i[data-l="1"]{background:var(--heat-1)}.heat i[data-l="2"]{background:var(--heat-2)}
+.heat i[data-l="3"]{background:var(--heat-3)}.heat i[data-l="4"]{background:var(--heat-4)}
+.heat i.out{visibility:hidden}
+.months{display:flex;font-size:11px;color:var(--muted);height:16px;position:relative;width:max-content}
+.months span{position:absolute}
+.heat-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--muted);flex-wrap:wrap;gap:8px}
+.scale{display:flex;gap:3px;align-items:center}
+.scale i{width:11px;height:11px;border-radius:2px}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:14px}
+.kpis div{font-size:13px;color:var(--muted)}
+.kpis b{display:block;font-size:22px;color:var(--text);font-variant-numeric:tabular-nums}
+.monthly{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:8px}
+.monthly .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.monthly .bar{width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px}
+.monthly .lab{font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.monthly .val{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.trow{display:grid;grid-template-columns:150px 1fr 36px;align-items:center;gap:10px;font-size:14px;padding:3px 6px;margin:0 -6px;border-radius:6px;cursor:pointer;border:0;background:none;color:inherit;font-family:inherit;text-align:left}
+.trow:hover,.trow.on{background:var(--accent-soft)}
+.trow .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.eng{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+.levels{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.level{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:12px;border:1px solid var(--border);border-radius:10px}
+.level .k{width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.level h3{margin:0;font-size:15px}
+.level p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.level .c{font-size:12px;color:var(--muted);white-space:nowrap;text-align:right}
+.pipeline{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.step{display:grid;grid-template-columns:18px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:8px;top:18px;bottom:0;width:2px;background:var(--border)}
+.step:last-child::before{display:none}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--accent);background:var(--surface);margin-top:2px}
+.step b{display:block;font-size:14px}
+.step span{font-size:13px;color:var(--muted)}
+code{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:var(--surface-2);padding:1px 6px;border-radius:4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filters input,.filters select{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.filters input{flex:1 1 220px;min-width:0}
+.chip{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.count{font-size:13px;color:var(--muted);margin-bottom:8px}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid var(--border)}
+.row:first-child{border-top:0}
+.row .num{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:13px}
+.row .t{font-weight:500;line-height:1.35}
+.row .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:11.5px;padding:1px 7px;border-radius:4px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.tag.test{background:var(--accent-soft);color:var(--accent)}
+.d{font-size:12px;font-weight:700}
+.d.Easy{color:var(--easy)}.d.Medium{color:var(--medium)}.d.Hard{color:var(--hard)}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;color:var(--muted);text-align:right}
+.right .ln{display:flex;gap:10px}
+.more{display:block;margin:14px auto 0;font:inherit;font-size:14px;padding:8px 18px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+footer{padding:32px 0 48px;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:760px){
+  header.hero{padding:48px 0 20px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid2,.eng,.topics{grid-template-columns:1fr}
+  .stat .n{font-size:26px}
+  .trow{grid-template-columns:120px 1fr 32px}
+  .row{grid-template-columns:44px 1fr}
+  .row .right{grid-column:2;align-items:flex-start;flex-direction:row;gap:12px}
+  .monthly .lab{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap" style="position:relative">
+  <button class="btn theme-toggle" id="theme" aria-label="切換深淺色">◐</button>
+  <header class="hero">
+    <div class="eyebrow">Algorithms · Data Structures · Testing</div>
+    <h1>LeetCode 解題作品集</h1>
+    <p class="lead" id="lead"></p>
+    <div class="links">
+      <a class="btn primary" id="repoLink" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <a class="btn" href="#explorer">瀏覽所有題目</a>
+      <a class="btn" href="#engineering">測試與 CI</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>難度分布</h2>
+      <p class="sub">涵蓋 Easy 到 Hard，以 Medium 為主力</p>
+      <div class="diffbar" id="diffbar"></div>
+      <div class="legend" id="diffLegend"></div>
+    </div>
+    <div class="card">
+      <h2>使用語言</h2>
+      <p class="sub">以 C++ 為主，逐步補上 Python 解法</p>
+      <div class="langs" id="langs"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>解題活動</h2>
+    <p class="sub">每一格代表一天的 Accepted 提交次數（由 LeetHub 自動同步）</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="heat-wrap"><div class="months" id="months"></div><div class="heat" id="heat"></div></div>
+    <div class="heat-foot"><span id="heatRange"></span>
+      <span class="scale">少 <i style="background:var(--heat-0)"></i><i style="background:var(--heat-1)"></i><i style="background:var(--heat-2)"></i><i style="background:var(--heat-3)"></i><i style="background:var(--heat-4)"></i> 多</span>
+    </div>
+    <h2 style="margin-top:24px;font-size:16px">每月新解題數</h2>
+    <div class="monthly" id="monthly"></div>
+  </section>
+
+  <section class="card">
+    <h2>主題分布</h2>
+    <p class="sub">點擊任一主題，下方題目列表會自動篩選</p>
+    <div class="topics" id="topics"></div>
+  </section>
+
+  <section id="engineering" class="eng">
+    <div class="card">
+      <h2>pytest 測試工程</h2>
+      <p class="sub">不只解題，也替 Python 解法寫自動化測試，由淺入深分四個層級</p>
+      <div class="levels" id="levels"></div>
+    </div>
+    <div class="card">
+      <h2>CI Pipeline</h2>
+      <p class="sub">每次 push / PR 由 GitHub Actions 自動執行</p>
+      <div class="pipeline">
+        <div class="step"><div class="dot"></div><div><b>Push / Pull Request</b><span>觸發 <code>pytest.yml</code> workflow</span></div></div>
+        <div class="step"><div class="dot"></div><div><b>Python 3.10 · 3.11 · 3.12</b><span>Matrix 平行測試多個版本</span></div></div>
+        <div class="step"><div class="dot"></div><div><b>pytest + Hypothesis</b><span>範例測試、參數化測試與 property-based testing</span></div></div>
+        <div class="step"><div class="dot"></div><div><b>Coverage + HTML 報告</b><span><code>pytest-cov</code>、<code>pytest-html</code> 產出報告並上傳為 artifact</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="explorer" class="card">
+    <h2>題目列表</h2>
+    <p class="sub">每題附上解法程式碼與註解，點擊「程式碼」即可看到原始檔</p>
+    <div class="filters">
+      <input id="q" type="search" placeholder="搜尋題號或題名…" aria-label="搜尋">
+      <button class="chip on" data-diff="">全部</button>
+      <button class="chip" data-diff="Easy">Easy</button>
+      <button class="chip" data-diff="Medium">Medium</button>
+      <button class="chip" data-diff="Hard">Hard</button>
+      <select id="topic" aria-label="主題"><option value="">所有主題</option></select>
+      <select id="lang" aria-label="語言"><option value="">所有語言</option></select>
+      <select id="sort" aria-label="排序">
+        <option value="id">依題號</option>
+        <option value="date">最新解出</option>
+        <option value="hard">難度高→低</option>
+      </select>
+      <label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="tested" style="margin:0"> 有測試</label>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="list" id="list"></div>
+    <button class="more" id="more">顯示更多</button>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const P = DATA.problems;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// theme toggle (per-viewer convenience)
+(() => {
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  $("#theme").onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  };
+})();
+
+const diff = {Easy:0, Medium:0, Hard:0};
+P.forEach(p => diff[p.difficulty]++);
+const langCount = {};
+P.forEach(p => p.langs.forEach(l => langCount[l] = (langCount[l]||0) + 1));
+const topicCount = {};
+P.forEach(p => p.topics.forEach(t => topicCount[t] = (topicCount[t]||0) + 1));
+const tested = P.filter(p => p.tested).length;
+
+// streaks from daily submissions
+const days = Object.keys(DATA.daily).sort();
+const activeDays = days.length;
+let longest = 0, run = 0, prev = null;
+for (const d of days) {
+  const cur = new Date(d + "T00:00:00Z");
+  run = prev && (cur - prev) === 864e5 ? run + 1 : 1;
+  longest = Math.max(longest, run); prev = cur;
+}
+const subs = Object.values(DATA.daily).reduce((a,b)=>a+b,0);
+const first = days[0], last = days[days.length-1];
+
+$("#repoLink").href = DATA.repo;
+$("#lead").textContent =
+  `從 Grind 75 出發，持續累積到 ${P.length} 題。以 C++ 為主要語言、逐題寫下解題思路註解，並為 Python 解法建立 pytest 測試與 GitHub Actions CI。`;
+
+$("#stats").innerHTML = [
+  [P.length, "已解題目"],
+  [diff.Hard, "Hard 題"],
+  [activeDays, "活躍天數"],
+  [tested, "題附 pytest 測試"],
+].map(([n,l]) => `<div class="card stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+$("#diffbar").innerHTML = ["Easy","Medium","Hard"].map(k =>
+  `<span style="flex:${diff[k]};background:var(--${k.toLowerCase()})" title="${k} ${diff[k]}"></span>`).join("");
+$("#diffLegend").innerHTML = ["Easy","Medium","Hard"].map(k =>
+  `<span><i style="background:var(--${k.toLowerCase()})"></i>${k} <b>${diff[k]}</b> <span style="color:var(--muted)">(${Math.round(diff[k]/P.length*100)}%)</span></span>`).join("");
+
+const langs = Object.entries(langCount).sort((a,b)=>b[1]-a[1]);
+$("#langs").innerHTML = langs.map(([l,n]) =>
+  `<div class="lrow"><span>${l}</span><div class="track"><span style="width:${n/langs[0][1]*100}%"></span></div><span class="v">${n}</span></div>`).join("");
+
+$("#kpis").innerHTML = [
+  [subs, "Accepted 提交"], [activeDays, "活躍天數"], [longest + " 天", "最長連續解題"], [DATA.commits, "Git commits"],
+].map(([n,l]) => `<div><b>${n}</b>${l}</div>`).join("");
+
+// heatmap: last 53 weeks up to last active day
+(() => {
+  const end = new Date(last + "T00:00:00Z");
+  const start = new Date(first + "T00:00:00Z"); start.setUTCDate(start.getUTCDate() - start.getUTCDay());
+  const max = Math.max(...Object.values(DATA.daily));
+  const lvl = n => !n ? 0 : n >= max*0.6 ? 4 : n >= max*0.35 ? 3 : n >= max*0.15 ? 2 : 1;
+  let cells = "", months = "", lastMonth = -1, col = 0;
+  for (let d = new Date(start); d <= end || d.getUTCDay() !== 0; d.setUTCDate(d.getUTCDate()+1)) {
+    if (d.getUTCDay() === 0) {
+      if (d.getUTCMonth() !== lastMonth && d.getUTCDate() <= 7) {
+        const lab = d.getUTCMonth() === 0 || lastMonth === -1 ? `${d.getUTCFullYear()}/${d.getUTCMonth()+1}` : `${d.getUTCMonth()+1}月`;
+        months += `<span style="left:${col*14}px">${lab}</span>`; lastMonth = d.getUTCMonth();
+      }
+      col++;
+    }
+    const k = d.toISOString().slice(0,10), n = DATA.daily[k] || 0;
+    cells += d > end ? `<i class="out"></i>` : `<i data-l="${lvl(n)}" title="${k}：${n} 次提交"></i>`;
+  }
+  $("#heat").innerHTML = cells;
+  $("#months").innerHTML = months; $("#months").style.width = col*14 + "px";
+  $("#heatRange").textContent = `${first} ～ ${last}`;
+})();
+
+// monthly new problems
+(() => {
+  const m = {};
+  P.forEach(p => { if (p.date) { const k = p.date.slice(0,7); m[k] = (m[k]||0)+1; } });
+  const keys = [];
+  const [y0,m0] = first.slice(0,7).split("-").map(Number), [y1,m1] = last.slice(0,7).split("-").map(Number);
+  for (let y=y0, mo=m0; y<y1 || (y===y1 && mo<=m1); mo===12 ? (y++, mo=1) : mo++) keys.push(`${y}-${String(mo).padStart(2,"0")}`);
+  const max = Math.max(...keys.map(k => m[k]||0));
+  $("#monthly").innerHTML = keys.map(k => {
+    const n = m[k]||0;
+    return `<div class="col" title="${k}：${n} 題"><span class="val">${n||""}</span><div class="bar" style="height:${n/max*85}%"></div><span class="lab">${k.slice(2).replace("-","/")}</span></div>`;
+  }).join("");
+})();
+
+// topics
+const topTopics = Object.entries(topicCount).sort((a,b)=>b[1]-a[1]);
+$("#topics").innerHTML = topTopics.slice(0,16).map(([t,n]) =>
+  `<button class="trow" data-t="${esc(t)}"><span class="name">${esc(t)}</span><div class="track"><span style="width:${n/topTopics[0][1]*100}%"></span></div><span class="v">${n}</span></button>`).join("");
+topTopics.forEach(([t,n]) => $("#topic").insertAdjacentHTML("beforeend", `<option value="${esc(t)}">${esc(t)} (${n})</option>`));
+langs.forEach(([l]) => $("#lang").insertAdjacentHTML("beforeend", `<option>${l}</option>`));
+document.querySelectorAll(".trow").forEach(b => b.onclick = () => {
+  $("#topic").value = $("#topic").value === b.dataset.t ? "" : b.dataset.t;
+  render(true);
+  if ($("#topic").value) $("#explorer").scrollIntoView({behavior:"smooth"});
+});
+
+// testing levels
+const LEVEL_TEXT = {
+  level_1_basic: ["基礎測試", "assert 驗證題目範例與邊界情況"],
+  level_2_parametrize: ["參數化測試", "@pytest.mark.parametrize + ids，處理順序無關的比較"],
+  level_3_linked_list: ["Linked List 測試", "以 helper 建立 / 轉換串列，驗證指標操作題"],
+  level_4_advanced: ["Property-based 測試", "Hypothesis 隨機產生輸入，驗證解法的不變性質"],
+};
+$("#levels").innerHTML = DATA.tests.levels.map((lv,i) => {
+  const [h,p] = LEVEL_TEXT[lv.name] || [lv.name, ""];
+  return `<div class="level"><div class="k">L${i+1}</div><div><h3>${h}</h3><p>${p}</p></div><div class="c">${lv.files} 檔<br>${lv.tests} 個 test</div></div>`;
+}).join("");
+
+// explorer
+let state = {diff:"", shown:40};
+const RANK = {Hard:0, Medium:1, Easy:2};
+function render(reset) {
+  if (reset) state.shown = 40;
+  const q = $("#q").value.trim().toLowerCase(), t = $("#topic").value, l = $("#lang").value, onlyT = $("#tested").checked;
+  let rows = P.filter(p =>
+    (!state.diff || p.difficulty === state.diff) && (!t || p.topics.includes(t)) && (!l || p.langs.includes(l)) &&
+    (!onlyT || p.tested) && (!q || String(p.id).includes(q) || p.title.toLowerCase().includes(q)));
+  const s = $("#sort").value;
+  rows.sort(s === "date" ? (a,b) => (b.date||"").localeCompare(a.date||"") || b.id-a.id
+          : s === "hard" ? (a,b) => RANK[a.difficulty]-RANK[b.difficulty] || a.id-b.id
+          : (a,b) => a.id-b.id);
+  document.querySelectorAll(".trow").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  $("#count").textContent = `共 ${rows.length} 題`;
+  $("#list").innerHTML = rows.length ? rows.slice(0, state.shown).map(p => `
+    <div class="row">
+      <span class="num">#${p.id}</span>
+      <div>
+        <div class="t">${esc(p.title)} <span class="d ${p.difficulty}">${p.difficulty}</span></div>
+        <div class="meta">${p.langs.map(x=>`<span class="tag">${x}</span>`).join("")}${p.tested?`<span class="tag test">pytest</span>`:""}${p.topics.slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+      </div>
+      <div class="right">
+        <span class="ln"><a href="${p.repo}" target="_blank" rel="noopener">程式碼</a><a href="${p.url}" target="_blank" rel="noopener">題目</a></span>
+        ${p.beats>=80?`<span>Runtime 擊敗 ${p.beats}%</span>`:""}
+      </div>
+    </div>`).join("") : `<div class="empty">沒有符合條件的題目</div>`;
+  $("#more").style.display = rows.length > state.shown ? "block" : "none";
+}
+$("#q").oninput = () => render(true);
+["#topic","#lang","#sort","#tested"].forEach(s => $(s).onchange = () => render(true));
+document.querySelectorAll(".chip[data-diff]").forEach(c => c.onclick = () => {
+  state.diff = c.dataset.diff;
+  document.querySelectorAll(".chip[data-diff]").forEach(x => x.classList.toggle("on", x === c));
+  render(true);
+});
+$("#more").onclick = () => { state.shown += 60; render(); };
+render(true);
+
+$("#foot").innerHTML = `資料由 <code>portfolio/build_portfolio.py</code> 從 repo 自動產生 · 更新於 ${DATA.generated}`;
+</script>
+</body>
+</html>

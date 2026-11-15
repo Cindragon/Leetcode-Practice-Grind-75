@@ -15,3 +15,6 @@ geckodriver.log
 chromedriver.log
 .vscode/
 .idea/
+
+# 作品集由 GitHub Actions (pages.yml) 產生，不需提交
+docs/index.html
