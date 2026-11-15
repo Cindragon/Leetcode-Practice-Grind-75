@@ -268,19 +268,24 @@ for (const d of days) {
   longest = Math.max(longest, run); prev = cur;
 }
 const subs = Object.values(DATA.daily).reduce((a,b)=>a+b,0);
-const first = days[0], last = days[days.length-1];
+const last = days[days.length-1];
+// 圖表只畫最近兩年，避免早期零星紀錄拉出一大段空白
+const cutoff = (() => { const d = new Date(last + "T00:00:00Z"); d.setUTCFullYear(d.getUTCFullYear()-2); return d.toISOString().slice(0,10); })();
+const first = days.find(d => d >= cutoff);
+const earlier = P.filter(p => p.date && p.date < first).length;
 
 const PF = DATA.profile;
 $("#repoLink").href = DATA.repo;
 if (PF) $("#repoLink").insertAdjacentHTML("afterend",
   `<a class="btn" href="${PF.url}" target="_blank" rel="noopener">LeetCode 個人頁 ↗</a>`);
+const ALL_IN_REPO = PF && P.length >= PF.solved;
 $("#lead").textContent = PF
-  ? `從 Grind 75 出發，在 LeetCode 上已解 ${PF.solved} 題，其中 ${P.length} 題的解法收錄於此 repo。以 C++ 為主要語言、逐題寫下解題思路註解，並為 Python 解法建立 pytest 測試與 GitHub Actions CI。`
+  ? `從 Grind 75 出發，在 LeetCode 上已解 ${PF.solved} 題，${ALL_IN_REPO ? "每一題的解法都" : `其中 ${P.length} 題的解法`}收錄於此 repo。以 C++ 為主要語言、逐題寫下解題思路註解，並為 Python 解法建立 pytest 測試與 GitHub Actions CI。`
   : `從 Grind 75 出發，持續累積到 ${P.length} 題。以 C++ 為主要語言、逐題寫下解題思路註解，並為 Python 解法建立 pytest 測試與 GitHub Actions CI。`;
 
 $("#stats").innerHTML = (PF ? [
   [PF.solved, "LeetCode 已解題數"],
-  [P.length, "題附解法收錄於 repo"],
+  ALL_IN_REPO ? [activeDays, "活躍天數"] : [P.length, "題附解法收錄於 repo"],
   [PF.Hard, "Hard 題"],
   [tested, "題附 pytest 測試"],
 ] : [
@@ -327,7 +332,7 @@ $("#kpis").innerHTML = [
   }
   $("#heat").innerHTML = cells;
   $("#months").innerHTML = months; $("#months").style.width = col*14 + "px";
-  $("#heatRange").textContent = `${first} ～ ${last}`;
+  $("#heatRange").textContent = `${first} ～ ${last}` + (earlier ? `（另有 ${earlier} 題解於更早之前）` : "");
 })();
 
 // monthly new problems
