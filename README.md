@@ -172,6 +172,49 @@
 | [3487-maximum-unique-subarray-sum-after-deletion](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3487-maximum-unique-subarray-sum-after-deletion) |
 | [3477-fruits-into-baskets-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3477-fruits-into-baskets-ii) |
 | [0004-median-of-two-sorted-arrays](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0004-median-of-two-sorted-arrays) |
+| [0035-search-insert-position](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0035-search-insert-position) |
+| [0073-set-matrix-zeroes](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0073-set-matrix-zeroes) |
+| [0085-maximal-rectangle](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0085-maximal-rectangle) |
+| [0137-single-number-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0137-single-number-ii) |
+| [0152-maximum-product-subarray](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0152-maximum-product-subarray) |
+| [0167-two-sum-ii-input-array-is-sorted](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0167-two-sum-ii-input-array-is-sorted) |
+| [0212-word-search-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0212-word-search-ii) |
+| [0229-majority-element-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0229-majority-element-ii) |
+| [0289-game-of-life](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0289-game-of-life) |
+| [0307-range-sum-query-mutable](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0307-range-sum-query-mutable) |
+| [0315-count-of-smaller-numbers-after-self](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0315-count-of-smaller-numbers-after-self) |
+| [0327-count-of-range-sum](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0327-count-of-range-sum) |
+| [0373-find-k-pairs-with-smallest-sums](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0373-find-k-pairs-with-smallest-sums) |
+| [0421-maximum-xor-of-two-numbers-in-an-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0421-maximum-xor-of-two-numbers-in-an-array) |
+| [0605-can-place-flowers](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0605-can-place-flowers) |
+| [0714-best-time-to-buy-and-sell-stock-with-transaction-fee](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0714-best-time-to-buy-and-sell-stock-with-transaction-fee) |
+| [0724-find-pivot-index](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0724-find-pivot-index) |
+| [0904-fruit-into-baskets](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0904-fruit-into-baskets) |
+| [0944-delete-columns-to-make-sorted](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0944-delete-columns-to-make-sorted) |
+| [1091-shortest-path-in-binary-matrix](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1091-shortest-path-in-binary-matrix) |
+| [1200-minimum-absolute-difference](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1200-minimum-absolute-difference) |
+| [1277-count-square-submatrices-with-all-ones](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1277-count-square-submatrices-with-all-ones) |
+| [1480-running-sum-of-1d-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1480-running-sum-of-1d-array) |
+| [1733-minimum-number-of-people-to-teach](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1733-minimum-number-of-people-to-teach) |
+| [2011-final-value-of-variable-after-performing-operations](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2011-final-value-of-variable-after-performing-operations) |
+| [2043-simple-bank-system](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2043-simple-bank-system) |
+| [2078-two-furthest-houses-with-different-colors](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2078-two-furthest-houses-with-different-colors) |
+| [2125-number-of-laser-beams-in-a-bank](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2125-number-of-laser-beams-in-a-bank) |
+| [2273-find-resultant-array-after-removing-anagrams](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2273-find-resultant-array-after-removing-anagrams) |
+| [2402-meeting-rooms-iii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2402-meeting-rooms-iii) |
+| [2943-maximize-area-of-square-hole-in-grid](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2943-maximize-area-of-square-hole-in-grid) |
+| [3075-maximize-happiness-of-selected-children](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3075-maximize-happiness-of-selected-children) |
+| [3289-the-two-sneaky-numbers-of-digitville](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3289-the-two-sneaky-numbers-of-digitville) |
+| [3349-adjacent-increasing-subarrays-detection-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3349-adjacent-increasing-subarrays-detection-i) |
+| [3637-trionic-array-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3637-trionic-array-i) |
+| [3653-xor-after-range-multiplication-queries-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3653-xor-after-range-multiplication-queries-i) |
+| [3701-compute-alternating-sum](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3701-compute-alternating-sum) |
+| [3702-longest-subsequence-with-non-zero-bitwise-xor](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3702-longest-subsequence-with-non-zero-bitwise-xor) |
+| [3724-minimum-operations-to-transform-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3724-minimum-operations-to-transform-array) |
+| [3725-count-ways-to-choose-coprime-integers-from-rows](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3725-count-ways-to-choose-coprime-integers-from-rows) |
+| [3727-maximum-alternating-sum-of-squares](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3727-maximum-alternating-sum-of-squares) |
+| [3740-minimum-distance-between-three-equal-elements-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3740-minimum-distance-between-three-equal-elements-i) |
+| [3882-minimum-xor-path-in-a-grid](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3882-minimum-xor-path-in-a-grid) |
 ## Hash Table
 |  |
 | ------- |
@@ -221,6 +264,25 @@
 | [3442-maximum-difference-between-even-and-odd-frequency-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3442-maximum-difference-between-even-and-odd-frequency-i) |
 | [3487-maximum-unique-subarray-sum-after-deletion](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3487-maximum-unique-subarray-sum-after-deletion) |
 | [3541-find-most-frequent-vowel-and-consonant](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3541-find-most-frequent-vowel-and-consonant) |
+| [0012-integer-to-roman](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0012-integer-to-roman) |
+| [0013-roman-to-integer](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0013-roman-to-integer) |
+| [0073-set-matrix-zeroes](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0073-set-matrix-zeroes) |
+| [0146-lru-cache](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0146-lru-cache) |
+| [0205-isomorphic-strings](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0205-isomorphic-strings) |
+| [0208-implement-trie-prefix-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0208-implement-trie-prefix-tree) |
+| [0229-majority-element-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0229-majority-element-ii) |
+| [0290-word-pattern](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0290-word-pattern) |
+| [0421-maximum-xor-of-two-numbers-in-an-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0421-maximum-xor-of-two-numbers-in-an-array) |
+| [0904-fruit-into-baskets](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0904-fruit-into-baskets) |
+| [0981-time-based-key-value-store](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0981-time-based-key-value-store) |
+| [1733-minimum-number-of-people-to-teach](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1733-minimum-number-of-people-to-teach) |
+| [1935-maximum-number-of-words-you-can-type](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1935-maximum-number-of-words-you-can-type) |
+| [2043-simple-bank-system](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2043-simple-bank-system) |
+| [2273-find-resultant-array-after-removing-anagrams](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2273-find-resultant-array-after-removing-anagrams) |
+| [2402-meeting-rooms-iii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2402-meeting-rooms-iii) |
+| [3289-the-two-sneaky-numbers-of-digitville](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3289-the-two-sneaky-numbers-of-digitville) |
+| [3692-majority-frequency-characters](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3692-majority-frequency-characters) |
+| [3740-minimum-distance-between-three-equal-elements-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3740-minimum-distance-between-three-equal-elements-i) |
 ## Dynamic Programming
 |  |
 | ------- |
@@ -292,6 +354,16 @@
 | [3201-find-the-maximum-length-of-valid-subsequence-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3201-find-the-maximum-length-of-valid-subsequence-i) |
 | [3693-climbing-stairs-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3693-climbing-stairs-ii) |
 | [3742-maximum-path-score-in-a-grid](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3742-maximum-path-score-in-a-grid) |
+| [0085-maximal-rectangle](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0085-maximal-rectangle) |
+| [0132-palindrome-partitioning-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0132-palindrome-partitioning-ii) |
+| [0152-maximum-product-subarray](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0152-maximum-product-subarray) |
+| [0714-best-time-to-buy-and-sell-stock-with-transaction-fee](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0714-best-time-to-buy-and-sell-stock-with-transaction-fee) |
+| [0730-count-different-palindromic-subsequences](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0730-count-different-palindromic-subsequences) |
+| [0787-cheapest-flights-within-k-stops](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0787-cheapest-flights-within-k-stops) |
+| [1277-count-square-submatrices-with-all-ones](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1277-count-square-submatrices-with-all-ones) |
+| [1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance) |
+| [3725-count-ways-to-choose-coprime-integers-from-rows](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3725-count-ways-to-choose-coprime-integers-from-rows) |
+| [3882-minimum-xor-path-in-a-grid](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3882-minimum-xor-path-in-a-grid) |
 ## Sorting
 |  |
 | ------- |
@@ -332,6 +404,13 @@
 | [2785-sort-vowels-in-a-string](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2785-sort-vowels-in-a-string) |
 | [3027-find-the-number-of-ways-to-place-people-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3027-find-the-number-of-ways-to-place-people-ii) |
 | [3025-find-the-number-of-ways-to-place-people-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3025-find-the-number-of-ways-to-place-people-i) |
+| [0229-majority-element-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0229-majority-element-ii) |
+| [1200-minimum-absolute-difference](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1200-minimum-absolute-difference) |
+| [2273-find-resultant-array-after-removing-anagrams](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2273-find-resultant-array-after-removing-anagrams) |
+| [2402-meeting-rooms-iii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2402-meeting-rooms-iii) |
+| [2943-maximize-area-of-square-hole-in-grid](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2943-maximize-area-of-square-hole-in-grid) |
+| [3075-maximize-happiness-of-selected-children](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3075-maximize-happiness-of-selected-children) |
+| [3727-maximum-alternating-sum-of-squares](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3727-maximum-alternating-sum-of-squares) |
 ## Binary Search
 |  |
 | ------- |
@@ -359,6 +438,12 @@
 | [2529-maximum-count-of-positive-integer-and-negative-integer](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2529-maximum-count-of-positive-integer-and-negative-integer) |
 | [3477-fruits-into-baskets-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3477-fruits-into-baskets-ii) |
 | [0004-median-of-two-sorted-arrays](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0004-median-of-two-sorted-arrays) |
+| [0035-search-insert-position](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0035-search-insert-position) |
+| [0167-two-sum-ii-input-array-is-sorted](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0167-two-sum-ii-input-array-is-sorted) |
+| [0315-count-of-smaller-numbers-after-self](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0315-count-of-smaller-numbers-after-self) |
+| [0327-count-of-range-sum](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0327-count-of-range-sum) |
+| [0981-time-based-key-value-store](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0981-time-based-key-value-store) |
+| [3722-lexicographically-smallest-string-after-reverse](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3722-lexicographically-smallest-string-after-reverse) |
 ## Counting
 |  |
 | ------- |
@@ -375,6 +460,9 @@
 | [3228-maximum-number-of-operations-to-move-ones-to-the-end](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3228-maximum-number-of-operations-to-move-ones-to-the-end) |
 | [3442-maximum-difference-between-even-and-odd-frequency-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3442-maximum-difference-between-even-and-odd-frequency-i) |
 | [3541-find-most-frequent-vowel-and-consonant](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3541-find-most-frequent-vowel-and-consonant) |
+| [0229-majority-element-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0229-majority-element-ii) |
+| [1603-design-parking-system](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1603-design-parking-system) |
+| [3692-majority-frequency-characters](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3692-majority-frequency-characters) |
 ## Two Pointers
 |  |
 | ------- |
@@ -414,6 +502,10 @@
 | [0977-squares-of-a-sorted-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0977-squares-of-a-sorted-array) |
 | [2200-find-all-k-distant-indices-in-an-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2200-find-all-k-distant-indices-in-an-array) |
 | [2300-successful-pairs-of-spells-and-potions](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2300-successful-pairs-of-spells-and-potions) |
+| [0167-two-sum-ii-input-array-is-sorted](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0167-two-sum-ii-input-array-is-sorted) |
+| [1768-merge-strings-alternately](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1768-merge-strings-alternately) |
+| [2130-maximum-twin-sum-of-a-linked-list](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2130-maximum-twin-sum-of-a-linked-list) |
+| [3722-lexicographically-smallest-string-after-reverse](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3722-lexicographically-smallest-string-after-reverse) |
 ## Sliding Window
 |  |
 | ------- |
@@ -427,6 +519,7 @@
 | [0718-maximum-length-of-repeated-subarray](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0718-maximum-length-of-repeated-subarray) |
 | [0837-new-21-game](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0837-new-21-game) |
 | [1493-longest-subarray-of-1s-after-deleting-one-element](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1493-longest-subarray-of-1s-after-deleting-one-element) |
+| [0904-fruit-into-baskets](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0904-fruit-into-baskets) |
 ## Prefix Sum
 |  |
 | ------- |
@@ -437,6 +530,9 @@
 | [2438-range-product-queries-of-powers](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2438-range-product-queries-of-powers) |
 | [2536-increment-submatrices-by-one](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2536-increment-submatrices-by-one) |
 | [3354-make-array-elements-equal-to-zero](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3354-make-array-elements-equal-to-zero) |
+| [0724-find-pivot-index](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0724-find-pivot-index) |
+| [1480-running-sum-of-1d-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1480-running-sum-of-1d-array) |
+| [3653-xor-after-range-multiplication-queries-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3653-xor-after-range-multiplication-queries-i) |
 ## Matrix
 |  |
 | ------- |
@@ -464,6 +560,15 @@
 | [2536-increment-submatrices-by-one](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2536-increment-submatrices-by-one) |
 | [3195-find-the-minimum-area-to-cover-all-ones-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3195-find-the-minimum-area-to-cover-all-ones-i) |
 | [3742-maximum-path-score-in-a-grid](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3742-maximum-path-score-in-a-grid) |
+| [0073-set-matrix-zeroes](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0073-set-matrix-zeroes) |
+| [0085-maximal-rectangle](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0085-maximal-rectangle) |
+| [0212-word-search-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0212-word-search-ii) |
+| [0289-game-of-life](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0289-game-of-life) |
+| [1091-shortest-path-in-binary-matrix](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1091-shortest-path-in-binary-matrix) |
+| [1277-count-square-submatrices-with-all-ones](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1277-count-square-submatrices-with-all-ones) |
+| [2125-number-of-laser-beams-in-a-bank](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2125-number-of-laser-beams-in-a-bank) |
+| [3725-count-ways-to-choose-coprime-integers-from-rows](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3725-count-ways-to-choose-coprime-integers-from-rows) |
+| [3882-minimum-xor-path-in-a-grid](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3882-minimum-xor-path-in-a-grid) |
 ## Simulation
 |  |
 | ------- |
@@ -477,6 +582,18 @@
 | [2327-number-of-people-aware-of-a-secret](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2327-number-of-people-aware-of-a-secret) |
 | [3354-make-array-elements-equal-to-zero](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3354-make-array-elements-equal-to-zero) |
 | [3477-fruits-into-baskets-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3477-fruits-into-baskets-ii) |
+| [0289-game-of-life](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0289-game-of-life) |
+| [1518-water-bottles](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1518-water-bottles) |
+| [1603-design-parking-system](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1603-design-parking-system) |
+| [2011-final-value-of-variable-after-performing-operations](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2011-final-value-of-variable-after-performing-operations) |
+| [2043-simple-bank-system](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2043-simple-bank-system) |
+| [2069-walking-robot-simulation-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2069-walking-robot-simulation-ii) |
+| [2402-meeting-rooms-iii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2402-meeting-rooms-iii) |
+| [3100-water-bottles-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3100-water-bottles-ii) |
+| [3461-check-if-digits-are-equal-in-string-after-operations-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3461-check-if-digits-are-equal-in-string-after-operations-i) |
+| [3653-xor-after-range-multiplication-queries-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3653-xor-after-range-multiplication-queries-i) |
+| [3701-compute-alternating-sum](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3701-compute-alternating-sum) |
+| [3726-remove-zeros-in-decimal-representation](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3726-remove-zeros-in-decimal-representation) |
 ## Divide and Conquer
 |  |
 | ------- |
@@ -493,6 +610,12 @@
 | [0973-k-closest-points-to-origin](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0973-k-closest-points-to-origin) |
 | [1382-balance-a-binary-search-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1382-balance-a-binary-search-tree) |
 | [0004-median-of-two-sorted-arrays](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0004-median-of-two-sorted-arrays) |
+| [0109-convert-sorted-list-to-binary-search-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0109-convert-sorted-list-to-binary-search-tree) |
+| [0191-number-of-1-bits](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0191-number-of-1-bits) |
+| [0307-range-sum-query-mutable](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0307-range-sum-query-mutable) |
+| [0315-count-of-smaller-numbers-after-self](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0315-count-of-smaller-numbers-after-self) |
+| [0327-count-of-range-sum](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0327-count-of-range-sum) |
+| [3653-xor-after-range-multiplication-queries-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3653-xor-after-range-multiplication-queries-i) |
 ## Backtracking
 |  |
 | ------- |
@@ -517,6 +640,8 @@
 | [0494-target-sum](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0494-target-sum) |
 | [2044-count-number-of-maximum-bitwise-or-subsets](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2044-count-number-of-maximum-bitwise-or-subsets) |
 | [2048-next-greater-numerically-balanced-number](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2048-next-greater-numerically-balanced-number) |
+| [0052-n-queens-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0052-n-queens-ii) |
+| [0212-word-search-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0212-word-search-ii) |
 ## Linked List
 |  |
 | ------- |
@@ -538,6 +663,11 @@
 | [0876-middle-of-the-linked-list](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0876-middle-of-the-linked-list) |
 | [1290-convert-binary-number-in-a-linked-list-to-integer](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1290-convert-binary-number-in-a-linked-list-to-integer) |
 | [0002-add-two-numbers](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0002-add-two-numbers) |
+| [0109-convert-sorted-list-to-binary-search-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0109-convert-sorted-list-to-binary-search-tree) |
+| [0116-populating-next-right-pointers-in-each-node](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0116-populating-next-right-pointers-in-each-node) |
+| [0146-lru-cache](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0146-lru-cache) |
+| [0382-linked-list-random-node](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0382-linked-list-random-node) |
+| [2130-maximum-twin-sum-of-a-linked-list](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2130-maximum-twin-sum-of-a-linked-list) |
 ## Recursion
 |  |
 | ------- |
@@ -550,6 +680,7 @@
 | [0342-power-of-four](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0342-power-of-four) |
 | [0509-fibonacci-number](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0509-fibonacci-number) |
 | [0002-add-two-numbers](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0002-add-two-numbers) |
+| [0231-power-of-two](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0231-power-of-two) |
 ## Design
 |  |
 | ------- |
@@ -564,6 +695,13 @@
 | [0703-kth-largest-element-in-a-stream](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0703-kth-largest-element-in-a-stream) |
 | [0707-design-linked-list](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0707-design-linked-list) |
 | [2241-design-an-atm-machine](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2241-design-an-atm-machine) |
+| [0146-lru-cache](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0146-lru-cache) |
+| [0208-implement-trie-prefix-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0208-implement-trie-prefix-tree) |
+| [0307-range-sum-query-mutable](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0307-range-sum-query-mutable) |
+| [0981-time-based-key-value-store](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0981-time-based-key-value-store) |
+| [1603-design-parking-system](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1603-design-parking-system) |
+| [2043-simple-bank-system](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2043-simple-bank-system) |
+| [2069-walking-robot-simulation-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2069-walking-robot-simulation-ii) |
 ## Greedy
 |  |
 | ------- |
@@ -596,6 +734,15 @@
 | [2241-design-an-atm-machine](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2241-design-an-atm-machine) |
 | [3228-maximum-number-of-operations-to-move-ones-to-the-end](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3228-maximum-number-of-operations-to-move-ones-to-the-end) |
 | [3487-maximum-unique-subarray-sum-after-deletion](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3487-maximum-unique-subarray-sum-after-deletion) |
+| [0605-can-place-flowers](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0605-can-place-flowers) |
+| [0714-best-time-to-buy-and-sell-stock-with-transaction-fee](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0714-best-time-to-buy-and-sell-stock-with-transaction-fee) |
+| [1323-maximum-69-number](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1323-maximum-69-number) |
+| [1733-minimum-number-of-people-to-teach](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1733-minimum-number-of-people-to-teach) |
+| [2078-two-furthest-houses-with-different-colors](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2078-two-furthest-houses-with-different-colors) |
+| [3075-maximize-happiness-of-selected-children](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3075-maximize-happiness-of-selected-children) |
+| [3723-maximize-sum-of-squares-of-digits](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3723-maximize-sum-of-squares-of-digits) |
+| [3724-minimum-operations-to-transform-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3724-minimum-operations-to-transform-array) |
+| [3727-maximum-alternating-sum-of-squares](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3727-maximum-alternating-sum-of-squares) |
 ## String
 |  |
 | ------- |
@@ -659,6 +806,26 @@
 | [3330-find-the-original-typed-string-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3330-find-the-original-typed-string-i) |
 | [3442-maximum-difference-between-even-and-odd-frequency-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3442-maximum-difference-between-even-and-odd-frequency-i) |
 | [3541-find-most-frequent-vowel-and-consonant](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3541-find-most-frequent-vowel-and-consonant) |
+| [0012-integer-to-roman](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0012-integer-to-roman) |
+| [0013-roman-to-integer](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0013-roman-to-integer) |
+| [0058-length-of-last-word](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0058-length-of-last-word) |
+| [0132-palindrome-partitioning-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0132-palindrome-partitioning-ii) |
+| [0205-isomorphic-strings](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0205-isomorphic-strings) |
+| [0208-implement-trie-prefix-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0208-implement-trie-prefix-tree) |
+| [0212-word-search-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0212-word-search-ii) |
+| [0290-word-pattern](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0290-word-pattern) |
+| [0730-count-different-palindromic-subsequences](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0730-count-different-palindromic-subsequences) |
+| [0944-delete-columns-to-make-sorted](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0944-delete-columns-to-make-sorted) |
+| [0981-time-based-key-value-store](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0981-time-based-key-value-store) |
+| [1021-remove-outermost-parentheses](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1021-remove-outermost-parentheses) |
+| [1768-merge-strings-alternately](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1768-merge-strings-alternately) |
+| [1935-maximum-number-of-words-you-can-type](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1935-maximum-number-of-words-you-can-type) |
+| [2011-final-value-of-variable-after-performing-operations](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2011-final-value-of-variable-after-performing-operations) |
+| [2125-number-of-laser-beams-in-a-bank](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2125-number-of-laser-beams-in-a-bank) |
+| [2273-find-resultant-array-after-removing-anagrams](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2273-find-resultant-array-after-removing-anagrams) |
+| [3461-check-if-digits-are-equal-in-string-after-operations-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3461-check-if-digits-are-equal-in-string-after-operations-i) |
+| [3692-majority-frequency-characters](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3692-majority-frequency-characters) |
+| [3970-shortest-path-with-at-most-k-consecutive-identical-characters](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3970-shortest-path-with-at-most-k-consecutive-identical-characters) |
 ## Math
 |  |
 | ------- |
@@ -699,6 +866,24 @@
 | [3516-find-closest-person](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3516-find-closest-person) |
 | [3622-check-divisibility-by-digit-sum-and-product](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3622-check-divisibility-by-digit-sum-and-product) |
 | [0002-add-two-numbers](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0002-add-two-numbers) |
+| [0012-integer-to-roman](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0012-integer-to-roman) |
+| [0013-roman-to-integer](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0013-roman-to-integer) |
+| [0231-power-of-two](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0231-power-of-two) |
+| [0371-sum-of-two-integers](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0371-sum-of-two-integers) |
+| [0382-linked-list-random-node](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0382-linked-list-random-node) |
+| [1323-maximum-69-number](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1323-maximum-69-number) |
+| [1518-water-bottles](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1518-water-bottles) |
+| [1523-count-odd-numbers-in-an-interval-range](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1523-count-odd-numbers-in-an-interval-range) |
+| [2125-number-of-laser-beams-in-a-bank](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2125-number-of-laser-beams-in-a-bank) |
+| [2235-add-two-integers](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2235-add-two-integers) |
+| [3021-alice-and-bob-playing-flower-game](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3021-alice-and-bob-playing-flower-game) |
+| [3100-water-bottles-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3100-water-bottles-ii) |
+| [3289-the-two-sneaky-numbers-of-digitville](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3289-the-two-sneaky-numbers-of-digitville) |
+| [3370-smallest-number-with-all-set-bits](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3370-smallest-number-with-all-set-bits) |
+| [3461-check-if-digits-are-equal-in-string-after-operations-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3461-check-if-digits-are-equal-in-string-after-operations-i) |
+| [3723-maximize-sum-of-squares-of-digits](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3723-maximize-sum-of-squares-of-digits) |
+| [3725-count-ways-to-choose-coprime-integers-from-rows](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3725-count-ways-to-choose-coprime-integers-from-rows) |
+| [3726-remove-zeros-in-decimal-representation](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3726-remove-zeros-in-decimal-representation) |
 ## Enumeration
 |  |
 | ------- |
@@ -708,6 +893,7 @@
 | [2843-count-symmetric-integers](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2843-count-symmetric-integers) |
 | [3027-find-the-number-of-ways-to-place-people-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3027-find-the-number-of-ways-to-place-people-ii) |
 | [3025-find-the-number-of-ways-to-place-people-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3025-find-the-number-of-ways-to-place-people-i) |
+| [3722-lexicographically-smallest-string-after-reverse](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3722-lexicographically-smallest-string-after-reverse) |
 ## String Matching
 |  |
 | ------- |
@@ -733,6 +919,10 @@
 | [0739-daily-temperatures](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0739-daily-temperatures) |
 | [1047-remove-all-adjacent-duplicates-in-string](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1047-remove-all-adjacent-duplicates-in-string) |
 | [1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array) |
+| [0085-maximal-rectangle](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0085-maximal-rectangle) |
+| [0589-n-ary-tree-preorder-traversal](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0589-n-ary-tree-preorder-traversal) |
+| [1021-remove-outermost-parentheses](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1021-remove-outermost-parentheses) |
+| [2130-maximum-twin-sum-of-a-linked-list](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2130-maximum-twin-sum-of-a-linked-list) |
 ## Queue
 |  |
 | ------- |
@@ -756,6 +946,11 @@
 | [0703-kth-largest-element-in-a-stream](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0703-kth-largest-element-in-a-stream) |
 | [0778-swim-in-rising-water](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0778-swim-in-rising-water) |
 | [0973-k-closest-points-to-origin](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0973-k-closest-points-to-origin) |
+| [0373-find-k-pairs-with-smallest-sums](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0373-find-k-pairs-with-smallest-sums) |
+| [0743-network-delay-time](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0743-network-delay-time) |
+| [0787-cheapest-flights-within-k-stops](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0787-cheapest-flights-within-k-stops) |
+| [2402-meeting-rooms-iii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2402-meeting-rooms-iii) |
+| [3970-shortest-path-with-at-most-k-consecutive-identical-characters](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3970-shortest-path-with-at-most-k-consecutive-identical-characters) |
 ## Monotonic Queue
 |  |
 | ------- |
@@ -821,6 +1016,9 @@
 | [0703-kth-largest-element-in-a-stream](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0703-kth-largest-element-in-a-stream) |
 | [0968-binary-tree-cameras](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0968-binary-tree-cameras) |
 | [1382-balance-a-binary-search-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1382-balance-a-binary-search-tree) |
+| [0109-convert-sorted-list-to-binary-search-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0109-convert-sorted-list-to-binary-search-tree) |
+| [0116-populating-next-right-pointers-in-each-node](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0116-populating-next-right-pointers-in-each-node) |
+| [0589-n-ary-tree-preorder-traversal](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0589-n-ary-tree-preorder-traversal) |
 ## Depth-First Search
 |  |
 | ------- |
@@ -874,6 +1072,11 @@
 | [0886-possible-bipartition](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0886-possible-bipartition) |
 | [0968-binary-tree-cameras](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0968-binary-tree-cameras) |
 | [1382-balance-a-binary-search-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1382-balance-a-binary-search-tree) |
+| [0116-populating-next-right-pointers-in-each-node](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0116-populating-next-right-pointers-in-each-node) |
+| [0589-n-ary-tree-preorder-traversal](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0589-n-ary-tree-preorder-traversal) |
+| [0684-redundant-connection](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0684-redundant-connection) |
+| [0743-network-delay-time](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0743-network-delay-time) |
+| [0787-cheapest-flights-within-k-stops](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0787-cheapest-flights-within-k-stops) |
 ## Binary Tree
 |  |
 | ------- |
@@ -920,6 +1123,8 @@
 | [0703-kth-largest-element-in-a-stream](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0703-kth-largest-element-in-a-stream) |
 | [0968-binary-tree-cameras](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0968-binary-tree-cameras) |
 | [1382-balance-a-binary-search-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1382-balance-a-binary-search-tree) |
+| [0109-convert-sorted-list-to-binary-search-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0109-convert-sorted-list-to-binary-search-tree) |
+| [0116-populating-next-right-pointers-in-each-node](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0116-populating-next-right-pointers-in-each-node) |
 ## Breadth-First Search
 |  |
 | ------- |
@@ -958,6 +1163,11 @@
 | [0839-similar-string-groups](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0839-similar-string-groups) |
 | [0886-possible-bipartition](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0886-possible-bipartition) |
 | [0994-rotting-oranges](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0994-rotting-oranges) |
+| [0116-populating-next-right-pointers-in-each-node](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0116-populating-next-right-pointers-in-each-node) |
+| [0684-redundant-connection](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0684-redundant-connection) |
+| [0743-network-delay-time](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0743-network-delay-time) |
+| [0787-cheapest-flights-within-k-stops](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0787-cheapest-flights-within-k-stops) |
+| [1091-shortest-path-in-binary-matrix](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1091-shortest-path-in-binary-matrix) |
 ## Bit Manipulation
 |  |
 | ------- |
@@ -976,6 +1186,14 @@
 | [2044-count-number-of-maximum-bitwise-or-subsets](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2044-count-number-of-maximum-bitwise-or-subsets) |
 | [2419-longest-subarray-with-maximum-bitwise-and](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2419-longest-subarray-with-maximum-bitwise-and) |
 | [2438-range-product-queries-of-powers](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2438-range-product-queries-of-powers) |
+| [0137-single-number-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0137-single-number-ii) |
+| [0191-number-of-1-bits](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0191-number-of-1-bits) |
+| [0231-power-of-two](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0231-power-of-two) |
+| [0371-sum-of-two-integers](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0371-sum-of-two-integers) |
+| [0421-maximum-xor-of-two-numbers-in-an-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0421-maximum-xor-of-two-numbers-in-an-array) |
+| [3370-smallest-number-with-all-set-bits](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3370-smallest-number-with-all-set-bits) |
+| [3702-longest-subsequence-with-non-zero-bitwise-xor](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3702-longest-subsequence-with-non-zero-bitwise-xor) |
+| [3882-minimum-xor-path-in-a-grid](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3882-minimum-xor-path-in-a-grid) |
 ## Binary Search Tree
 |  |
 | ------- |
@@ -991,6 +1209,7 @@
 | [0700-search-in-a-binary-search-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0700-search-in-a-binary-search-tree) |
 | [0703-kth-largest-element-in-a-stream](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0703-kth-largest-element-in-a-stream) |
 | [1382-balance-a-binary-search-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1382-balance-a-binary-search-tree) |
+| [0109-convert-sorted-list-to-binary-search-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0109-convert-sorted-list-to-binary-search-tree) |
 ## Monotonic Stack
 |  |
 | ------- |
@@ -1001,15 +1220,22 @@
 | [0654-maximum-binary-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0654-maximum-binary-tree) |
 | [0739-daily-temperatures](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0739-daily-temperatures) |
 | [1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1526-minimum-number-of-increments-on-subarrays-to-form-a-target-array) |
+| [0085-maximal-rectangle](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0085-maximal-rectangle) |
 ## Binary Indexed Tree
 |  |
 | ------- |
 | [0406-queue-reconstruction-by-height](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0406-queue-reconstruction-by-height) |
+| [0307-range-sum-query-mutable](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0307-range-sum-query-mutable) |
+| [0315-count-of-smaller-numbers-after-self](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0315-count-of-smaller-numbers-after-self) |
+| [0327-count-of-range-sum](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0327-count-of-range-sum) |
 ## Segment Tree
 |  |
 | ------- |
 | [0406-queue-reconstruction-by-height](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0406-queue-reconstruction-by-height) |
 | [3477-fruits-into-baskets-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3477-fruits-into-baskets-ii) |
+| [0307-range-sum-query-mutable](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0307-range-sum-query-mutable) |
+| [0315-count-of-smaller-numbers-after-self](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0315-count-of-smaller-numbers-after-self) |
+| [0327-count-of-range-sum](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0327-count-of-range-sum) |
 ## Memoization
 |  |
 | ------- |
@@ -1022,12 +1248,17 @@
 | ------- |
 | [0062-unique-paths](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0062-unique-paths) |
 | [2221-find-triangular-sum-of-an-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2221-find-triangular-sum-of-an-array) |
+| [3461-check-if-digits-are-equal-in-string-after-operations-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3461-check-if-digits-are-equal-in-string-after-operations-i) |
+| [3725-count-ways-to-choose-coprime-integers-from-rows](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3725-count-ways-to-choose-coprime-integers-from-rows) |
 ## Trie
 |  |
 | ------- |
 | [0014-longest-common-prefix](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0014-longest-common-prefix) |
 | [0139-word-break](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0139-word-break) |
 | [0211-design-add-and-search-words-data-structure](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0211-design-add-and-search-words-data-structure) |
+| [0208-implement-trie-prefix-tree](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0208-implement-trie-prefix-tree) |
+| [0212-word-search-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0212-word-search-ii) |
+| [0421-maximum-xor-of-two-numbers-in-an-array](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0421-maximum-xor-of-two-numbers-in-an-array) |
 ## Rolling Hash
 |  |
 | ------- |
@@ -1080,6 +1311,15 @@
 | [1934-confirmation-rate](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1934-confirmation-rate) |
 | [1978-employees-whose-manager-left-the-company](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1978-employees-whose-manager-left-the-company) |
 | [2356-number-of-unique-subjects-taught-by-each-teacher](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/2356-number-of-unique-subjects-taught-by-each-teacher) |
+| [0550-game-play-analysis-iv](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0550-game-play-analysis-iv) |
+| [0619-biggest-single-number](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0619-biggest-single-number) |
+| [0620-not-boring-movies](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0620-not-boring-movies) |
+| [1045-customers-who-bought-all-products](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1045-customers-who-bought-all-products) |
+| [1193-monthly-transactions-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1193-monthly-transactions-i) |
+| [1211-queries-quality-and-percentage](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1211-queries-quality-and-percentage) |
+| [1517-find-users-with-valid-e-mails](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1517-find-users-with-valid-e-mails) |
+| [1633-percentage-of-users-attended-a-contest](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1633-percentage-of-users-attended-a-contest) |
+| [1667-fix-names-in-a-table](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1667-fix-names-in-a-table) |
 ## Counting Sort
 |  |
 | ------- |
@@ -1090,6 +1330,8 @@
 |  |
 | ------- |
 | [3477-fruits-into-baskets-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3477-fruits-into-baskets-ii) |
+| [0315-count-of-smaller-numbers-after-self](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0315-count-of-smaller-numbers-after-self) |
+| [0327-count-of-range-sum](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0327-count-of-range-sum) |
 ## Probability and Statistics
 |  |
 | ------- |
@@ -1143,6 +1385,10 @@
 |  |
 | ------- |
 | [0399-evaluate-division](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0399-evaluate-division) |
+| [0743-network-delay-time](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0743-network-delay-time) |
+| [0787-cheapest-flights-within-k-stops](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0787-cheapest-flights-within-k-stops) |
+| [1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance) |
+| [3970-shortest-path-with-at-most-k-consecutive-identical-characters](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3970-shortest-path-with-at-most-k-consecutive-identical-characters) |
 ## Eulerian Circuit
 |  |
 | ------- |
@@ -1151,6 +1397,8 @@
 |  |
 | ------- |
 | [0023-merge-k-sorted-lists](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0023-merge-k-sorted-lists) |
+| [0315-count-of-smaller-numbers-after-self](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0315-count-of-smaller-numbers-after-self) |
+| [0327-count-of-range-sum](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0327-count-of-range-sum) |
 ## Data Stream
 |  |
 | ------- |
@@ -1160,10 +1408,12 @@
 |  |
 | ------- |
 | [0380-insert-delete-getrandom-o1](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0380-insert-delete-getrandom-o1) |
+| [0382-linked-list-random-node](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0382-linked-list-random-node) |
 ## Doubly-Linked List
 |  |
 | ------- |
 | [0460-lfu-cache](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0460-lfu-cache) |
+| [0146-lru-cache](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0146-lru-cache) |
 ## Minimum Spanning Tree
 |  |
 | ------- |
@@ -1172,4 +1422,64 @@
 |  |
 | ------- |
 | [0133-clone-graph](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0133-clone-graph) |
+| [0684-redundant-connection](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0684-redundant-connection) |
+| [0743-network-delay-time](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0743-network-delay-time) |
+| [0787-cheapest-flights-within-k-stops](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0787-cheapest-flights-within-k-stops) |
+| [1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance) |
+| [3970-shortest-path-with-at-most-k-consecutive-identical-characters](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3970-shortest-path-with-at-most-k-consecutive-identical-characters) |
+## Algorithm X
+|  |
+| ------- |
+| [0052-n-queens-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0052-n-queens-ii) |
+## Boyer–Moore Majority Vote Algorithm
+|  |
+| ------- |
+| [0229-majority-element-ii](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0229-majority-element-ii) |
+## Sqrt Decomposition
+|  |
+| ------- |
+| [0307-range-sum-query-mutable](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0307-range-sum-query-mutable) |
+## Treap
+|  |
+| ------- |
+| [0315-count-of-smaller-numbers-after-self](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0315-count-of-smaller-numbers-after-self) |
+| [0327-count-of-range-sum](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0327-count-of-range-sum) |
+## Reservoir Sampling
+|  |
+| ------- |
+| [0382-linked-list-random-node](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0382-linked-list-random-node) |
+## Union-Find
+|  |
+| ------- |
+| [0684-redundant-connection](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0684-redundant-connection) |
+## Dijkstra's Algorithm
+|  |
+| ------- |
+| [0743-network-delay-time](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0743-network-delay-time) |
+| [1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance) |
+## Longest Increasing Subsequence
+|  |
+| ------- |
+| [0944-delete-columns-to-make-sorted](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/0944-delete-columns-to-make-sorted) |
+## Bracket Sequences
+|  |
+| ------- |
+| [1021-remove-outermost-parentheses](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1021-remove-outermost-parentheses) |
+## Concurrency
+|  |
+| ------- |
+| [1114-print-in-order](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1114-print-in-order) |
+## Bellman–Ford Algorithm
+|  |
+| ------- |
+| [1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance) |
+## Floyd–Warshall Algorithm
+|  |
+| ------- |
+| [1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance) |
+## Number Theory
+|  |
+| ------- |
+| [3461-check-if-digits-are-equal-in-string-after-operations-i](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3461-check-if-digits-are-equal-in-string-after-operations-i) |
+| [3725-count-ways-to-choose-coprime-integers-from-rows](https://github.com/Cindragon/Leetcode-Practice-Grind-75/tree/main/3725-count-ways-to-choose-coprime-integers-from-rows) |
 <!---LeetCode Topics End-->
