@@ -2,14 +2,14 @@
 Level 1: 基本斷言 (Basic Assertions)
 學習目標：測試回傳 int 的函式，理解邊界條件
 
-注意：原始解法 0792-binary-search.py 第 6 行有 bug
+注意：原始解法 0704-binary-search.py 第 6 行有 bug
   mid=left+right-left//2  應為  mid=left+(right-left)//2
 這是一個「測試發現 bug」的好範例。如果測試失敗，請先修正解法。
 """
 import pytest
 from helpers.solution_loader import load_solution
 
-Solution = load_solution("0792-binary-search")
+Solution = load_solution("0704-binary-search")
 
 
 @pytest.mark.easy

@@ -17,6 +17,7 @@ import ast
 import json
 import re
 import subprocess
+import time
 import urllib.request
 from collections import Counter, defaultdict
 from datetime import date
@@ -31,6 +32,7 @@ BRANCH = "main"
 LEETCODE_USER = "Cindragon01"
 # LeetCode 抓取失敗時（例如 CI 被擋）改用最後一次成功的結果
 PROFILE_CACHE = Path(__file__).resolve().parent / "leetcode_profile.json"
+ID_CACHE = Path(__file__).resolve().parent / "leetcode_ids.json"
 
 LANG_BY_EXT = {
     ".cpp": "C++",
@@ -84,12 +86,13 @@ def parse_topics() -> dict[str, list[str]]:
 
 
 def problem_key(path: str) -> str | None:
-    """把檔案路徑轉成題目資料夾路徑：`0001-two-sum/x.cpp` 或 `LeetCode/Easy/3622-.../x.cpp`。"""
+    """把檔案路徑轉成題目 slug：`0001-two-sum/x.cpp` → `two-sum`。
+    以 slug 為 key，資料夾改過題號（或曾放在 `LeetCode/<難度>/`）時 git 歷史仍對得上。"""
     parts = path.split("/")
     if len(parts) >= 2 and PROBLEM_DIR.match(parts[0]):
-        return parts[0]
+        return parts[0][5:]
     if len(parts) >= 4 and parts[0] == "LeetCode" and PROBLEM_DIR.match(parts[2]):
-        return "/".join(parts[:3])
+        return parts[2][5:]
     return None
 
 
@@ -189,37 +192,76 @@ def fetch_profile() -> dict | None:
         return None
 
 
+def fetch_id_map() -> dict[str, int]:
+    """{slug: 網站上顯示的題號}，從 LeetCode 公開題目列表取得；失敗時用快取。"""
+    query = ("query($s:Int,$l:Int){questionList(categorySlug:\"\",limit:$l,skip:$s,filters:{})"
+             "{totalNum data{questionFrontendId titleSlug}}}")
+    ids: dict[str, int] = {}
+    try:
+        skip, total = 0, 1
+        while skip < total:
+            req = urllib.request.Request(
+                "https://leetcode.com/graphql",
+                data=json.dumps({"query": query, "variables": {"s": skip, "l": 100}}).encode(),
+                headers={"Content-Type": "application/json", "Referer": "https://leetcode.com",
+                         "User-Agent": "Mozilla/5.0 (portfolio-builder)"},
+            )
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                page = json.load(resp)["data"]["questionList"]
+            total = page["totalNum"]
+            for q in page["data"]:
+                if q["questionFrontendId"].isdigit():
+                    ids[q["titleSlug"]] = int(q["questionFrontendId"])
+            skip += 100
+            time.sleep(0.3)
+        ID_CACHE.write_text(json.dumps(ids, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
+        return ids
+    except Exception as e:
+        print(f"LeetCode problem list fetch failed ({e!r}); using cache")
+        return json.loads(ID_CACHE.read_text(encoding="utf-8")) if ID_CACHE.exists() else {}
+
+
 def main() -> None:
     profile = fetch_profile()
     topics = parse_topics()
     first_date, best_pct, daily = parse_git()
     tested, test_info = parse_tests()
 
-    problems = []
-    seen: set[int] = set()
-    for d in problem_dirs():
+    ids = fetch_id_map()
+    by_slug: dict[str, dict] = {}
+    # 根目錄的資料夾排在前面，重複時以它為主
+    for d in sorted(problem_dirs(), key=lambda p: (p.parent != ROOT, p.name)):
         rel = d.relative_to(ROOT).as_posix()
         readme = d / "README.md"
         if not readme.exists():
             continue
         m = HEADER.search(readme.read_text(encoding="utf-8"))
-        if not m or int(m.group("num")) in seen:   # 同一題若出現在兩個位置只算一次
+        if not m:
             continue
-        seen.add(int(m.group("num")))
-        langs = sorted({LANG_BY_EXT[f.suffix] for f in d.iterdir() if f.is_file() and f.suffix in LANG_BY_EXT})
-        problems.append({
-            "id": int(m.group("num")),
+        slug = d.name[5:]
+        langs = {LANG_BY_EXT[f.suffix] for f in d.iterdir() if f.is_file() and f.suffix in LANG_BY_EXT}
+        if slug in by_slug:
+            # LeetHub 有時把同一題用兩個編號各存一份：合併成一題
+            p = by_slug[slug]
+            p["langs"] = sorted(set(p["langs"]) | langs)
+            p["topics"] = p["topics"] or topics.get(d.name, [])
+            p["tested"] = p["tested"] or d.name in tested
+            continue
+        by_slug[slug] = {
+            # README 與資料夾的編號常是 LeetCode 內部 ID，改用網站上顯示的題號
+            "id": ids.get(slug, int(m.group("num"))),
             "slug": d.name,
             "title": unescape(m.group("title")),
             "difficulty": m.group("diff"),
-            "url": m.group("url"),
+            "url": f"https://leetcode.com/problems/{slug}/",
             "repo": f"{REPO_URL}/tree/{BRANCH}/{rel}",
-            "langs": langs,
+            "langs": sorted(langs),
             "topics": topics.get(d.name, []),
-            "date": first_date.get(rel),
-            "beats": best_pct.get(rel),
+            "date": first_date.get(slug),
+            "beats": best_pct.get(slug),
             "tested": d.name in tested,
-        })
+        }
+    problems = sorted(by_slug.values(), key=lambda p: p["id"])
 
     data = {
         "generated": date.today().isoformat(),

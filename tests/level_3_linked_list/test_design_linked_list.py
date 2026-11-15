@@ -2,12 +2,12 @@
 Level 3: Fixture 與資料結構
 學習目標：測試「類別設計」題目（非 Solution class），模擬操作序列
 
-注意：0838-design-linked-list.py 定義了自己的 ListNode 和 MyLinkedList class
+注意：0707-design-linked-list.py 定義了自己的 ListNode 和 MyLinkedList class
 """
 import pytest
 from helpers.solution_loader import load_solution
 
-MyLinkedList = load_solution("0838-design-linked-list", class_name="MyLinkedList")
+MyLinkedList = load_solution("0707-design-linked-list", class_name="MyLinkedList")
 
 
 @pytest.mark.medium

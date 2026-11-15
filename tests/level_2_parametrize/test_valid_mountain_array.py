@@ -5,7 +5,7 @@ Level 2: 參數化測試 (Parametrized Tests)
 import pytest
 from helpers.solution_loader import load_solution
 
-Solution = load_solution("0978-valid-mountain-array")
+Solution = load_solution("0941-valid-mountain-array")
 
 
 @pytest.mark.easy
