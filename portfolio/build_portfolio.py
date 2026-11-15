@@ -17,6 +17,7 @@ import ast
 import json
 import re
 import subprocess
+import urllib.request
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -27,6 +28,9 @@ OUT = ROOT / "docs" / "index.html"
 
 REPO_URL = "https://github.com/Cindragon/Leetcode-Practice-Grind-75"
 BRANCH = "main"
+LEETCODE_USER = "Cindragon01"
+# LeetCode 抓取失敗時（例如 CI 被擋）改用最後一次成功的結果
+PROFILE_CACHE = Path(__file__).resolve().parent / "leetcode_profile.json"
 
 LANG_BY_EXT = {
     ".cpp": "C++",
@@ -154,7 +158,39 @@ def parse_tests() -> tuple[set[str], dict]:
     return tested, {"levels": levels, "test_functions": total_tests}
 
 
+def fetch_profile() -> dict | None:
+    """從 LeetCode 公開 GraphQL 取得帳號的總解題數；失敗時回傳快取。"""
+    query = ("query($u:String!){matchedUser(username:$u){submitStatsGlobal"
+             "{acSubmissionNum{difficulty count}}}}")
+    req = urllib.request.Request(
+        "https://leetcode.com/graphql",
+        data=json.dumps({"query": query, "variables": {"u": LEETCODE_USER}}).encode(),
+        headers={"Content-Type": "application/json", "Referer": "https://leetcode.com",
+                 "User-Agent": "Mozilla/5.0 (portfolio-builder)"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            body = json.load(resp)
+        counts = {x["difficulty"]: x["count"]
+                  for x in body["data"]["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]}
+        profile = {
+            "user": LEETCODE_USER,
+            "url": f"https://leetcode.com/u/{LEETCODE_USER}/",
+            "solved": counts["All"], "Easy": counts["Easy"],
+            "Medium": counts["Medium"], "Hard": counts["Hard"],
+            "fetched": date.today().isoformat(),
+        }
+        PROFILE_CACHE.write_text(json.dumps(profile, indent=2) + "\n", encoding="utf-8")
+        return profile
+    except Exception as e:  # 網路錯誤、被擋、格式改變都退回快取
+        print(f"LeetCode fetch failed ({e!r}); using cache")
+        if PROFILE_CACHE.exists():
+            return json.loads(PROFILE_CACHE.read_text(encoding="utf-8"))
+        return None
+
+
 def main() -> None:
+    profile = fetch_profile()
     topics = parse_topics()
     first_date, best_pct, daily = parse_git()
     tested, test_info = parse_tests()
@@ -189,6 +225,7 @@ def main() -> None:
         "generated": date.today().isoformat(),
         "repo": REPO_URL,
         "commits": int(git("rev-list", "--count", "HEAD").strip()),
+        "profile": profile,
         "problems": problems,
         "daily": dict(sorted(daily.items())),
         "tests": test_info,
@@ -201,6 +238,7 @@ def main() -> None:
     OUT.write_text(html, encoding="utf-8")
 
     diff = Counter(p["difficulty"] for p in problems)
+    print(f"LeetCode profile: {profile and profile['solved']} solved")
     print(f"Wrote {OUT.relative_to(ROOT)}: {len(problems)} problems {dict(diff)}, "
           f"{len(tested)} tested, {sum(daily.values())} submissions")
 

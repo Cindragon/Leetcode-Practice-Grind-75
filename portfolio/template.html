@@ -160,7 +160,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;text-align:center}
   <section class="grid2">
     <div class="card">
       <h2>難度分布</h2>
-      <p class="sub">涵蓋 Easy 到 Hard，以 Medium 為主力</p>
+      <p class="sub" id="diffSub">涵蓋 Easy 到 Hard，以 Medium 為主力</p>
       <div class="diffbar" id="diffbar"></div>
       <div class="legend" id="diffLegend"></div>
     </div>
@@ -270,21 +270,34 @@ for (const d of days) {
 const subs = Object.values(DATA.daily).reduce((a,b)=>a+b,0);
 const first = days[0], last = days[days.length-1];
 
+const PF = DATA.profile;
 $("#repoLink").href = DATA.repo;
-$("#lead").textContent =
-  `從 Grind 75 出發，持續累積到 ${P.length} 題。以 C++ 為主要語言、逐題寫下解題思路註解，並為 Python 解法建立 pytest 測試與 GitHub Actions CI。`;
+if (PF) $("#repoLink").insertAdjacentHTML("afterend",
+  `<a class="btn" href="${PF.url}" target="_blank" rel="noopener">LeetCode 個人頁 ↗</a>`);
+$("#lead").textContent = PF
+  ? `從 Grind 75 出發，在 LeetCode 上已解 ${PF.solved} 題，其中 ${P.length} 題的解法收錄於此 repo。以 C++ 為主要語言、逐題寫下解題思路註解，並為 Python 解法建立 pytest 測試與 GitHub Actions CI。`
+  : `從 Grind 75 出發，持續累積到 ${P.length} 題。以 C++ 為主要語言、逐題寫下解題思路註解，並為 Python 解法建立 pytest 測試與 GitHub Actions CI。`;
 
-$("#stats").innerHTML = [
+$("#stats").innerHTML = (PF ? [
+  [PF.solved, "LeetCode 已解題數"],
+  [P.length, "題附解法收錄於 repo"],
+  [PF.Hard, "Hard 題"],
+  [tested, "題附 pytest 測試"],
+] : [
   [P.length, "已解題目"],
   [diff.Hard, "Hard 題"],
   [activeDays, "活躍天數"],
   [tested, "題附 pytest 測試"],
-].map(([n,l]) => `<div class="card stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+]).map(([n,l]) => `<div class="card stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
 
+// 難度分布：有 LeetCode 帳號資料就用帳號統計，否則用 repo 內的題目
+const DD = PF ? {Easy:PF.Easy, Medium:PF.Medium, Hard:PF.Hard} : diff;
+const DT = DD.Easy + DD.Medium + DD.Hard;
+if (PF) $("#diffSub").textContent = `LeetCode 帳號統計（共 ${PF.solved} 題），以 Medium 為主力`;
 $("#diffbar").innerHTML = ["Easy","Medium","Hard"].map(k =>
-  `<span style="flex:${diff[k]};background:var(--${k.toLowerCase()})" title="${k} ${diff[k]}"></span>`).join("");
+  `<span style="flex:${DD[k]};background:var(--${k.toLowerCase()})" title="${k} ${DD[k]}"></span>`).join("");
 $("#diffLegend").innerHTML = ["Easy","Medium","Hard"].map(k =>
-  `<span><i style="background:var(--${k.toLowerCase()})"></i>${k} <b>${diff[k]}</b> <span style="color:var(--muted)">(${Math.round(diff[k]/P.length*100)}%)</span></span>`).join("");
+  `<span><i style="background:var(--${k.toLowerCase()})"></i>${k} <b>${DD[k]}</b> <span style="color:var(--muted)">(${Math.round(DD[k]/DT*100)}%)</span></span>`).join("");
 
 const langs = Object.entries(langCount).sort((a,b)=>b[1]-a[1]);
 $("#langs").innerHTML = langs.map(([l,n]) =>
