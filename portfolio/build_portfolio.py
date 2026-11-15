@@ -79,6 +79,25 @@ def parse_topics() -> dict[str, list[str]]:
     return topics
 
 
+def problem_key(path: str) -> str | None:
+    """把檔案路徑轉成題目資料夾路徑：`0001-two-sum/x.cpp` 或 `LeetCode/Easy/3622-.../x.cpp`。"""
+    parts = path.split("/")
+    if len(parts) >= 2 and PROBLEM_DIR.match(parts[0]):
+        return parts[0]
+    if len(parts) >= 4 and parts[0] == "LeetCode" and PROBLEM_DIR.match(parts[2]):
+        return "/".join(parts[:3])
+    return None
+
+
+def problem_dirs() -> list[Path]:
+    """題目資料夾：根目錄的 `NNNN-slug/`，以及 LeetHub 有時會放的 `LeetCode/<難度>/NNNN-slug/`。"""
+    dirs = [p for p in ROOT.iterdir() if p.is_dir() and PROBLEM_DIR.match(p.name)]
+    nested = ROOT / "LeetCode"
+    if nested.is_dir():
+        dirs += [p for p in nested.glob("*/*") if p.is_dir() and PROBLEM_DIR.match(p.name)]
+    return sorted(dirs, key=lambda p: p.name)
+
+
 def parse_git() -> tuple[dict[str, str], dict[str, float], Counter]:
     """回傳 (每題首次提交日, 每題最佳 runtime 百分比, 每日 accepted 提交數)。"""
     first_date: dict[str, str] = {}
@@ -90,8 +109,8 @@ def parse_git() -> tuple[dict[str, str], dict[str, float], Counter]:
             continue
         head, *files = chunk.strip("\n").split("\n")
         day, subject = head.split("\x1f", 1)
-        folders = {f.split("/", 1)[0] for f in files if "/" in f}
-        folders = {f for f in folders if PROBLEM_DIR.match(f)}
+        folders = {problem_key(f) for f in files}
+        folders.discard(None)
         is_submission = subject.startswith("Time:")
         if is_submission:
             daily[day] += 1
@@ -141,13 +160,16 @@ def main() -> None:
     tested, test_info = parse_tests()
 
     problems = []
-    for d in sorted(p for p in ROOT.iterdir() if p.is_dir() and PROBLEM_DIR.match(p.name)):
+    seen: set[int] = set()
+    for d in problem_dirs():
+        rel = d.relative_to(ROOT).as_posix()
         readme = d / "README.md"
         if not readme.exists():
             continue
         m = HEADER.search(readme.read_text(encoding="utf-8"))
-        if not m:
+        if not m or int(m.group("num")) in seen:   # 同一題若出現在兩個位置只算一次
             continue
+        seen.add(int(m.group("num")))
         langs = sorted({LANG_BY_EXT[f.suffix] for f in d.iterdir() if f.is_file() and f.suffix in LANG_BY_EXT})
         problems.append({
             "id": int(m.group("num")),
@@ -155,11 +177,11 @@ def main() -> None:
             "title": unescape(m.group("title")),
             "difficulty": m.group("diff"),
             "url": m.group("url"),
-            "repo": f"{REPO_URL}/tree/{BRANCH}/{d.name}",
+            "repo": f"{REPO_URL}/tree/{BRANCH}/{rel}",
             "langs": langs,
             "topics": topics.get(d.name, []),
-            "date": first_date.get(d.name),
-            "beats": best_pct.get(d.name),
+            "date": first_date.get(rel),
+            "beats": best_pct.get(rel),
             "tested": d.name in tested,
         })
 
