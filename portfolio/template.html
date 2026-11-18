@@ -107,9 +107,13 @@ h2{font-size:20px;margin:0 0 4px}
 .step span{font-size:13px;color:var(--muted)}
 code{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:var(--surface-2);padding:1px 6px;border-radius:4px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-.filters input,.filters select{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
-.filters input{flex:1 1 220px;min-width:0}
-.chip{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.filters input[type=search],.filters select{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.filters input[type=search]{flex:1 1 220px;min-width:0}
+.chip{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--accent)}
+.chip.toggle::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:2px;background:var(--muted)}
+.chip.toggle.on::before{background:var(--accent)}
+.chip.toggle.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 .count{font-size:13px;color:var(--muted);margin-bottom:8px}
 .list{display:flex;flex-direction:column}
@@ -223,7 +227,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:13px;text-align:center}
         <option value="date">最新解出</option>
         <option value="hard">難度高→低</option>
       </select>
-      <label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="tested" style="margin:0"> 有測試</label>
+      <button class="chip toggle" id="tested" aria-pressed="false">有 pytest 測試</button>
     </div>
     <div class="count" id="count"></div>
     <div class="list" id="list"></div>
@@ -378,7 +382,7 @@ let state = {diff:"", shown:40};
 const RANK = {Hard:0, Medium:1, Easy:2};
 function render(reset) {
   if (reset) state.shown = 40;
-  const q = $("#q").value.trim().toLowerCase(), t = $("#topic").value, l = $("#lang").value, onlyT = $("#tested").checked;
+  const q = $("#q").value.trim().toLowerCase(), t = $("#topic").value, l = $("#lang").value, onlyT = $("#tested").classList.contains("on");
   let rows = P.filter(p =>
     (!state.diff || p.difficulty === state.diff) && (!t || p.topics.includes(t)) && (!l || p.langs.includes(l)) &&
     (!onlyT || p.tested) && (!q || String(p.id).includes(q) || p.title.toLowerCase().includes(q)));
@@ -403,7 +407,12 @@ function render(reset) {
   $("#more").style.display = rows.length > state.shown ? "block" : "none";
 }
 $("#q").oninput = () => render(true);
-["#topic","#lang","#sort","#tested"].forEach(s => $(s).onchange = () => render(true));
+["#topic","#lang","#sort"].forEach(s => $(s).onchange = () => render(true));
+$("#tested").onclick = e => {
+  const on = e.currentTarget.classList.toggle("on");
+  e.currentTarget.setAttribute("aria-pressed", on);
+  render(true);
+};
 document.querySelectorAll(".chip[data-diff]").forEach(c => c.onclick = () => {
   state.diff = c.dataset.diff;
   document.querySelectorAll(".chip[data-diff]").forEach(x => x.classList.toggle("on", x === c));
