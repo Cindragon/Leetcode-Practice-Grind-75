@@ -272,10 +272,10 @@ for (const d of days) {
   longest = Math.max(longest, run); prev = cur;
 }
 const subs = Object.values(DATA.daily).reduce((a,b)=>a+b,0);
-const last = days[days.length-1];
+const last = days[days.length-1] || DATA.generated;  // 沒有任何提交紀錄時用產生日期
 // 圖表只畫最近兩年，避免早期零星紀錄拉出一大段空白
 const cutoff = (() => { const d = new Date(last + "T00:00:00Z"); d.setUTCFullYear(d.getUTCFullYear()-2); return d.toISOString().slice(0,10); })();
-const first = days.find(d => d >= cutoff);
+const first = days.find(d => d >= cutoff) || last;
 const earlier = P.filter(p => p.date && p.date < first).length;
 
 const PF = DATA.profile;
@@ -301,7 +301,7 @@ $("#stats").innerHTML = (PF ? [
 
 // 難度分布：有 LeetCode 帳號資料就用帳號統計，否則用 repo 內的題目
 const DD = PF ? {Easy:PF.Easy, Medium:PF.Medium, Hard:PF.Hard} : diff;
-const DT = DD.Easy + DD.Medium + DD.Hard;
+const DT = DD.Easy + DD.Medium + DD.Hard || 1;
 if (PF) $("#diffSub").textContent = `LeetCode 帳號統計（共 ${PF.solved} 題），以 Medium 為主力`;
 $("#diffbar").innerHTML = ["Easy","Medium","Hard"].map(k =>
   `<span style="flex:${DD[k]};background:var(--${k.toLowerCase()})" title="${k} ${DD[k]}"></span>`).join("");
@@ -346,7 +346,7 @@ $("#kpis").innerHTML = [
   const keys = [];
   const [y0,m0] = first.slice(0,7).split("-").map(Number), [y1,m1] = last.slice(0,7).split("-").map(Number);
   for (let y=y0, mo=m0; y<y1 || (y===y1 && mo<=m1); mo===12 ? (y++, mo=1) : mo++) keys.push(`${y}-${String(mo).padStart(2,"0")}`);
-  const max = Math.max(...keys.map(k => m[k]||0));
+  const max = Math.max(1, ...keys.map(k => m[k]||0));
   $("#monthly").innerHTML = keys.map(k => {
     const n = m[k]||0;
     return `<div class="col" title="${k}：${n} 題"><span class="val">${n||""}</span><div class="bar" style="height:${n/max*85}%"></div><span class="lab">${k.slice(2).replace("-","/")}</span></div>`;

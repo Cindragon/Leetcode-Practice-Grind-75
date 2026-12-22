@@ -15,9 +15,12 @@ from __future__ import annotations
 
 import ast
 import json
+import os
+import random
 import re
 import subprocess
 import time
+import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
 from datetime import date
@@ -155,27 +158,57 @@ def parse_tests() -> tuple[set[str], dict]:
         for f in files:
             text = f.read_text(encoding="utf-8")
             tested.update(re.findall(r'load_solution\("([^"]+)"', text))
-            n += count_test_cases(text)
+            try:
+                n += count_test_cases(text)
+            except SyntaxError as e:  # 測試檔壞掉由 pytest workflow 負責擋，不影響網站部署
+                warn(f"cannot parse {f.relative_to(ROOT)}: {e}")
         total_tests += n
         levels.append({"name": level.name, "files": len(files), "tests": n})
     return tested, {"levels": levels, "test_functions": total_tests}
+
+
+def warn(msg: str) -> None:
+    """印出警告；在 GitHub Actions 上會顯示成 run 頁面的 annotation。"""
+    print(f"::warning::{msg}" if os.environ.get("GITHUB_ACTIONS") else f"WARNING: {msg}")
+
+
+def load_cache(path: Path) -> dict | None:
+    try:
+        cached = json.loads(path.read_text(encoding="utf-8"))
+        return cached if isinstance(cached, dict) and cached else None
+    except (OSError, ValueError) as e:
+        warn(f"cannot read cache {path.name}: {e!r}")
+        return None
+
+
+def leetcode_graphql(query: str, variables: dict, attempts: int = 3) -> dict:
+    """唯讀查詢，可安全重試。只重試 429、5xx 與連線錯誤，指數退避加隨機抖動。"""
+    req = urllib.request.Request(
+        "https://leetcode.com/graphql",
+        data=json.dumps({"query": query, "variables": variables}).encode(),
+        headers={"Content-Type": "application/json", "Referer": "https://leetcode.com",
+                 "User-Agent": "Mozilla/5.0 (portfolio-builder)"},
+    )
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                return json.load(resp)["data"]
+        except OSError as e:  # 含 HTTPError、URLError、逾時
+            retryable = not isinstance(e, urllib.error.HTTPError) or e.code == 429 or e.code >= 500
+            if not retryable or attempt == attempts - 1:
+                raise
+            time.sleep(2 ** attempt + random.random())
+    raise ValueError("attempts must be at least 1")
 
 
 def fetch_profile() -> dict | None:
     """從 LeetCode 公開 GraphQL 取得帳號的總解題數；失敗時回傳快取。"""
     query = ("query($u:String!){matchedUser(username:$u){submitStatsGlobal"
              "{acSubmissionNum{difficulty count}}}}")
-    req = urllib.request.Request(
-        "https://leetcode.com/graphql",
-        data=json.dumps({"query": query, "variables": {"u": LEETCODE_USER}}).encode(),
-        headers={"Content-Type": "application/json", "Referer": "https://leetcode.com",
-                 "User-Agent": "Mozilla/5.0 (portfolio-builder)"},
-    )
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            body = json.load(resp)
+        data = leetcode_graphql(query, {"u": LEETCODE_USER})
         counts = {x["difficulty"]: x["count"]
-                  for x in body["data"]["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]}
+                  for x in data["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]}
         profile = {
             "user": LEETCODE_USER,
             "url": f"https://leetcode.com/u/{LEETCODE_USER}/",
@@ -186,10 +219,8 @@ def fetch_profile() -> dict | None:
         PROFILE_CACHE.write_text(json.dumps(profile, indent=2) + "\n", encoding="utf-8")
         return profile
     except Exception as e:  # 網路錯誤、被擋、格式改變都退回快取
-        print(f"LeetCode fetch failed ({e!r}); using cache")
-        if PROFILE_CACHE.exists():
-            return json.loads(PROFILE_CACHE.read_text(encoding="utf-8"))
-        return None
+        warn(f"LeetCode profile fetch failed ({e!r}); using cache")
+        return load_cache(PROFILE_CACHE)
 
 
 def fetch_id_map() -> dict[str, int]:
@@ -200,15 +231,10 @@ def fetch_id_map() -> dict[str, int]:
     try:
         skip, total = 0, 1
         while skip < total:
-            req = urllib.request.Request(
-                "https://leetcode.com/graphql",
-                data=json.dumps({"query": query, "variables": {"s": skip, "l": 100}}).encode(),
-                headers={"Content-Type": "application/json", "Referer": "https://leetcode.com",
-                         "User-Agent": "Mozilla/5.0 (portfolio-builder)"},
-            )
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                page = json.load(resp)["data"]["questionList"]
+            page = leetcode_graphql(query, {"s": skip, "l": 100})["questionList"]
             total = page["totalNum"]
+            if not page["data"]:  # 不完整的結果不可以蓋掉好的快取
+                raise ValueError(f"empty page at skip={skip}, totalNum={total}")
             for q in page["data"]:
                 if q["questionFrontendId"].isdigit():
                     ids[q["titleSlug"]] = int(q["questionFrontendId"])
@@ -217,8 +243,8 @@ def fetch_id_map() -> dict[str, int]:
         ID_CACHE.write_text(json.dumps(ids, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
         return ids
     except Exception as e:
-        print(f"LeetCode problem list fetch failed ({e!r}); using cache")
-        return json.loads(ID_CACHE.read_text(encoding="utf-8")) if ID_CACHE.exists() else {}
+        warn(f"LeetCode problem list fetch failed ({e!r}); using cache")
+        return load_cache(ID_CACHE) or {}
 
 
 def main() -> None:
@@ -237,6 +263,7 @@ def main() -> None:
             continue
         m = HEADER.search(readme.read_text(encoding="utf-8"))
         if not m:
+            warn(f"skipped {rel}: README header not recognised")
             continue
         slug = d.name[5:]
         langs = {LANG_BY_EXT[f.suffix] for f in d.iterdir() if f.is_file() and f.suffix in LANG_BY_EXT}
@@ -273,9 +300,9 @@ def main() -> None:
         "tests": test_info,
     }
 
-    html = TEMPLATE.read_text(encoding="utf-8").replace(
-        "/*__DATA__*/null", json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    )
+    # "<" 轉成 \u003c，避免資料中的 </script> 或 <!-- 提前結束 script 區塊
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    html = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/null", payload)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
 
